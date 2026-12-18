@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>BillTrack Hub — Publisher</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>body{font-family:Inter,ui-sans-serif,system-ui,sans-serif;background:#f5f6f3}textarea{min-height:260px}</style>
+</head>
+<body class="text-slate-900">
+  <main class="max-w-4xl mx-auto px-4 py-10">
+    <header class="flex items-center justify-between gap-4 mb-8">
+      <div><a href="./" class="text-sm text-emerald-700 font-semibold">← BillTrack Hub</a><h1 class="text-3xl font-semibold mt-2">Publisher dashboard</h1><p class="text-slate-500 text-sm mt-1">Write, save and publish your finance articles.</p></div>
+      <button id="logout" class="hidden border rounded-lg px-4 py-2 text-sm">Log out</button>
+    </header>
+
+    <section id="login-panel" class="bg-white border rounded-2xl p-6 max-w-md">
+      <h2 class="text-xl font-semibold mb-4">Sign in</h2>
+      <form id="login-form" class="space-y-3">
+        <label class="block text-sm font-medium">Email<input id="email" type="email" required class="mt-1 w-full border rounded-lg p-3"></label>
+        <label class="block text-sm font-medium">Password<input id="password" type="password" required class="mt-1 w-full border rounded-lg p-3"></label>
+        <button class="w-full bg-emerald-800 text-white rounded-lg p-3 font-semibold">Sign in</button>
+      </form>
+      <p id="login-error" class="text-sm text-red-700 mt-3" role="alert"></p>
+    </section>
+
+    <section id="editor-panel" class="hidden space-y-6">
+      <div class="bg-white border rounded-2xl p-6">
+        <div class="flex items-center justify-between mb-5"><h2 id="form-heading" class="text-xl font-semibold">New article</h2><button id="new-article" class="text-sm text-emerald-800 font-semibold">+ New article</button></div>
+        <form id="article-form" class="space-y-4">
+          <input id="article-id" type="hidden">
+          <label class="block text-sm font-medium">Title<input id="title" required maxlength="180" class="mt-1 w-full border rounded-lg p-3" placeholder="A clear, interesting headline"></label>
+          <label class="block text-sm font-medium">Short summary<textarea id="excerpt" required rows="3" class="mt-1 w-full border rounded-lg p-3" placeholder="A short introduction shown on the journal page"></textarea></label>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <label class="block text-sm font-medium">Category<select id="category" class="mt-1 w-full border rounded-lg p-3"><option>Ideas</option><option>Markets</option><option>News</option><option>Personal Finance</option><option>Opinion</option></select></label>
+            <label class="block text-sm font-medium">Status<select id="status" class="mt-1 w-full border rounded-lg p-3"><option value="draft">Save as draft</option><option value="published">Publish now</option></select></label>
+          </div>
+          <label class="block text-sm font-medium">Article content<textarea id="content" required class="mt-1 w-full border rounded-lg p-3" placeholder="Write your article here. Separate paragraphs with a blank line."></textarea></label>
+          <div class="flex flex-wrap gap-3"><button class="bg-emerald-800 text-white rounded-lg px-5 py-3 font-semibold">Save article</button><button type="button" id="cancel-edit" class="border rounded-lg px-5 py-3">Clear</button></div>
+          <p id="save-message" class="text-sm" role="status"></p>
+        </form>
+      </div>
+      <div class="bg-white border rounded-2xl p-6">
+        <h2 class="text-xl font-semibold mb-4">Your articles</h2><div id="article-list" class="divide-y"></div>
+      </div>
+    </section>
+    <p class="text-xs text-slate-400 mt-8">Private publisher area. Keep your password private. The publishable key in this page is designed for browser use; database access is controlled by Supabase Row Level Security.</p>
+  </main>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+    const supabase = createClient('https://fxziqvsnrvycfrjxfmxg.supabase.co','sb_publishable_yKNf1uCyYnMWeDwOBq6NxA_eNb8l0kj');
+    const $ = id => document.getElementById(id);
+    const loginPanel=$('login-panel'), editorPanel=$('editor-panel');
+    const slugify = value => value.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,90);
+    function message(text, error=false){$('save-message').textContent=text;$('save-message').className='text-sm '+(error?'text-red-700':'text-emerald-800');}
+    function resetForm(){ $('article-form').reset(); $('article-id').value=''; $('form-heading').textContent='New article'; $('status').value='draft'; message(''); }
+    function showSession(session){const loggedIn=!!session;loginPanel.classList.toggle('hidden',loggedIn);editorPanel.classList.toggle('hidden',!loggedIn);$('logout').classList.toggle('hidden',!loggedIn);if(loggedIn)loadArticles();}
+    async function loadArticles(){
+      const {data,error}=await supabase.from('articles').select('id,title,category,status,created_at').order('created_at',{ascending:false});
+      if(error){$('article-list').textContent='Could not load articles: '+error.message;return;}
+      const list=$('article-list');list.replaceChildren();
+      if(!data?.length){list.innerHTML='<p class="py-5 text-sm text-slate-500">No articles yet. Write your first one above.</p>';return;}
+      data.forEach(article=>{
+        const row=document.createElement('div');row.className='py-4 flex flex-wrap items-center justify-between gap-3';
+        const info=document.createElement('div');const heading=document.createElement('p');heading.className='font-semibold';heading.textContent=article.title;const meta=document.createElement('p');meta.className='text-xs text-slate-500 mt-1';meta.textContent=article.category+' · '+article.status;info.append(heading,meta);
+        const actions=document.createElement('div');actions.className='flex gap-2';
+        const edit=document.createElement('button');edit.className='border rounded-lg px-3 py-2 text-sm';edit.textContent='Edit';edit.addEventListener('click',()=>editArticle(article.id));
+        const del=document.createElement('button');del.className='border border-red-200 text-red-700 rounded-lg px-3 py-2 text-sm';del.textContent='Delete';del.addEventListener('click',()=>deleteArticle(article.id));
+        actions.append(edit,del);row.append(info,actions);list.append(row);
+      });
+    }
+    async function editArticle(id){
+      const {data,error}=await supabase.from('articles').select('*').eq('id',id).single();
+      if(error){message(error.message,true);return;}
+      $('article-id').value=data.id;$('title').value=data.title||'';$('excerpt').value=data.excerpt||'';$('content').value=data.content||'';$('category').value=data.category||'Ideas';$('status').value=data.status||'draft';$('form-heading').textContent='Edit article';window.scrollTo({top:0,behavior:'smooth'});
+    }
+    async function deleteArticle(id){
+      if(!window.confirm('Delete this article permanently?'))return;
+      const {error}=await supabase.from('articles').delete().eq('id',id);
+      if(error){message(error.message,true);return;}message('Article deleted.');loadArticles();
+    }
+    $('login-form').addEventListener('submit',async e=>{
+      e.preventDefault();$('login-error').textContent='';
+      const {data,error}=await supabase.auth.signInWithPassword({email:$('email').value,password:$('password').value});
+      if(error){$('login-error').textContent=error.message;return;}showSession(data.session);
+    });
+    $('logout').addEventListener('click',async()=>{await supabase.auth.signOut();showSession(null);});
+    $('new-article').addEventListener('click',resetForm);$('cancel-edit').addEventListener('click',resetForm);
+    $('article-form').addEventListener('submit',async e=>{
+      e.preventDefault();message('Saving…');
+      const {data:{user}}=await supabase.auth.getUser();if(!user){message('Please sign in again.',true);return;}
+      const title=$('title').value.trim();const payload={title,slug:slugify(title)+'-'+Date.now().toString(36),excerpt:$('excerpt').value.trim(),content:$('content').value.trim(),category:$('category').value,status:$('status').value,author_id:user.id,updated_at:new Date().toISOString(),published_at:$('status').value==='published'?new Date().toISOString():null};
+      const id=$('article-id').value;
+      let result;
+      if(id){delete payload.slug;result=await supabase.from('articles').update(payload).eq('id',id);}
+      else result=await supabase.from('articles').insert(payload);
+      if(result.error){message('Could not save: '+result.error.message,true);return;}
+      message(payload.status==='published'?'Article published.':'Draft saved.');resetForm();loadArticles();
+    });
+    const {data:{session}}=await supabase.auth.getSession();showSession(session);
+    supabase.auth.onAuthStateChange((_event,session)=>showSession(session));
+  </script>
+</body>
+</html>
