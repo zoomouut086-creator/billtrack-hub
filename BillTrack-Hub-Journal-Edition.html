@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BillTrack Hub — Money, Markets &amp; Ideas</title>
+  <meta name="description" content="Independent financial thoughts, practical money ideas, business and market news, and useful everyday finance calculators." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#ecfdf5',
+              100: '#d1fae5',
+              200: '#a7f3d0',
+              500: '#10b981',
+              600: '#059669',
+              700: '#047857',
+              800: '#065f46',
+              900: '#064e3b'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth custom scrollbars for horizontal calculator nav */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .bar-transition { transition: height 0.45s cubic-bezier(0.22, 1, 0.36, 1), width 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  </style>
+
+  <style id="billtrack-design-refresh">
+    :root {
+      --bt-ink: #202b27;
+      --bt-muted: #68746e;
+      --bt-paper: #f6f7f3;
+      --bt-line: #e4e9e3;
+      --bt-green: #24785b;
+      --bt-green-dark: #174d3d;
+      --bt-radius: 18px;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body { background: var(--bt-paper) !important; color: var(--bt-ink) !important; font-family: Inter, ui-sans-serif, system-ui, sans-serif; letter-spacing: -.012em; }
+    ::selection { background: #cde8d9; color: #173e31; }
+    header { background: rgba(255,255,255,.94) !important; border-color: var(--bt-line) !important; box-shadow: 0 2px 12px rgba(29,48,39,.035) !important; backdrop-filter: blur(14px); }
+    header > div { min-height: 72px; }
+    header a > div:first-child { border-radius: 12px !important; background: var(--bt-green-dark) !important; box-shadow: none !important; }
+    header a span:first-child { letter-spacing: -.045em; }
+    main { padding-top: 30px !important; padding-bottom: 54px !important; }
+    main section, main article, main aside, main > div.bg-white { scroll-margin-top: 92px; }
+    main .rounded-2xl.bg-white, main aside.bg-white, main article.bg-white, #comparison, #history,
+    #calculators > aside, #calculators .bg-white.rounded-2xl { border-color: var(--bt-line) !important; border-radius: var(--bt-radius) !important; box-shadow: 0 5px 22px rgba(35,53,43,.045) !important; }
+    #top > section:first-child {
+      background: linear-gradient(112deg, #173f34 0%, #205d48 58%, #2d7456 100%) !important;
+      border: 1px solid rgba(255,255,255,.12); border-radius: 22px !important;
+      padding: clamp(28px, 5vw, 54px) !important; min-height: 250px;
+      display: flex; align-items: center; box-shadow: 0 14px 34px rgba(24,72,52,.13) !important;
+    }
+    #top > section:first-child:after { content: ""; position: absolute; width: 330px; height: 330px; right: -105px; top: -150px; border: 1px solid rgba(255,255,255,.12); border-radius: 50%; box-shadow: 0 0 0 34px rgba(255,255,255,.035), 0 0 0 72px rgba(255,255,255,.025); pointer-events:none; }
+    #top > section:first-child h1 { max-width: 760px; font-size: clamp(2rem,4.4vw,3.25rem) !important; line-height: 1.12 !important; letter-spacing: -.055em !important; font-weight: 700 !important; }
+    #top > section:first-child p { max-width: 660px; font-size: 15px !important; line-height: 1.8 !important; color: rgba(238,248,241,.83) !important; }
+    #top > section:first-child span { background: rgba(255,255,255,.1) !important; border: 1px solid rgba(255,255,255,.12); letter-spacing: .015em; }
+    #calculators { gap: 22px !important; }
+    #calculators aside { padding: 14px !important; }
+    #calc-nav button { border-radius: 11px !important; min-height: 44px; }
+    #calc-nav button:not(.bg-emerald-600) { color: #56645c !important; }
+    #calc-nav button:not(.bg-emerald-600):hover { background: #f0f4ef !important; color: #214d3b !important; }
+    #calc-nav button.bg-emerald-600 { background: #246d50 !important; box-shadow: 0 3px 8px rgba(36,109,80,.16) !important; }
+    #calc-title, #comparison h2, #history h2 { letter-spacing: -.04em !important; }
+    #calc-form input, #calc-form select, #currency-select, #compare-filter, #filter-calc, #filter-month {
+      border-color: #dce4dc !important; border-radius: 11px !important; min-height: 44px;
+      transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+    }
+    #calc-form input:focus, #calc-form select:focus, #currency-select:focus, #compare-filter:focus, #filter-calc:focus, #filter-month:focus {
+      border-color: #4b9674 !important; box-shadow: 0 0 0 3px rgba(75,150,116,.13) !important; outline: none;
+    }
+    #calc-form label { color: #47564d !important; font-size: 12px !important; letter-spacing: .005em; }
+    #calc-form button[type="submit"] { background: #246d50 !important; border-radius: 11px !important; box-shadow: 0 4px 10px rgba(36,109,80,.13) !important; }
+    #calc-form button[type="submit"]:hover { background: #19583f !important; }
+    #preview-btn { background: #edf2ed !important; color: #3c5145 !important; border-radius: 11px !important; }
+    #reset-form-btn { border-radius: 11px !important; }
+    #result-box { background: #eef6ef !important; border-color: #d5e8d9 !important; border-radius: 16px !important; }
+    #result-value { letter-spacing: -.055em; }
+    #comparison, #history { padding: clamp(18px,3vw,28px) !important; }
+    #comparison .grid > div, #comparison .rounded-2xl.border { border-radius: 14px !important; }
+    #comparison .bg-emerald-50 { background: #edf5ee !important; border-color: #dceade !important; }
+    #bar-this-fill { background: #347c5b !important; }
+    #bar-this-fill, #bar-last-fill { border-radius: 999px !important; }
+    #history table th { font-size: 10px; letter-spacing: .08em; color: #77827a; }
+    #history table td { padding-top: 15px; padding-bottom: 15px; }
+    #history table tbody tr:hover { background: #f7faf6 !important; }
+    #history table .bg-emerald-50 { background: #edf5ee !important; color: #286449 !important; }
+    #top .border-dashed { background: rgba(255,255,255,.5) !important; border-color: #dce4dc !important; border-radius: 13px !important; }
+    main .border-dashed p:first-child { color: #879188 !important; letter-spacing: .12em; }
+    main article h3 { letter-spacing: -.025em; }
+    main article .bg-slate-50 { background: #f5f7f3 !important; border-color: #e7ece5 !important; }
+    footer { border-color: var(--bt-line) !important; }
+    footer button:hover { color: #246d50 !important; }
+    #modal-overlay > div { border-radius: 18px !important; }
+    #toast-container > div { border-radius: 12px !important; }
+    button, a, select { -webkit-tap-highlight-color: transparent; }
+    button:focus-visible, a:focus-visible { outline: 3px solid rgba(63,139,100,.35); outline-offset: 3px; }
+    @media (min-width: 1024px) { #calculators aside { top: 90px !important; } }
+    @media (max-width: 640px) {
+      header > div { min-height: 64px; }
+      main { padding-top: 18px !important; }
+      #top > section:first-child { min-height: 0; padding: 27px 22px !important; border-radius: 17px !important; }
+      #top > section:first-child:after { width: 220px; height: 220px; right: -125px; top: -100px; }
+      #top > section:first-child h1 { font-size: 2rem !important; }
+      #top > section:first-child p { font-size: 13px !important; }
+      #calc-nav { padding-bottom: 4px; }
+      #calc-nav button { min-height: 40px; }
+      #calc-form { padding: 18px !important; }
+      #result-box { margin-left: 18px !important; margin-right: 18px !important; }
+      #history > div.overflow-x-auto { border-radius: 12px; }
+    }
+
+    .bt-journal { border-radius: 8px !important; box-shadow: 0 2px 10px rgba(30,45,35,.025) !important; }
+    .bt-feature-art { min-height: 250px; border-radius: 5px; display:flex; align-items:flex-end; padding:22px; color:#f7f5ed; background: linear-gradient(135deg,rgba(18,43,34,.18),rgba(18,43,34,.72)), radial-gradient(ellipse at 75% 22%,#c9a978 0%,transparent 34%), linear-gradient(125deg,#e5dfcf 0%,#829080 46%,#243f36 100%); }
+    .bt-feature-art span { font-size:10px; letter-spacing:.2em; font-weight:700; }
+    .bt-publishing-note { background:#f6f7f3; border:1px solid #e5e9e2; }
+    #journal h2, #journal h3 { font-family: Georgia, 'Times New Roman', serif; font-weight:500; }
+    @media(max-width:640px){ .bt-feature-art{min-height:190px;} }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *:before, *:after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Toast Notification Container (No alert()/confirm()) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+  <!-- Top Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-700 text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+          </svg>
+        </div>
+        <div>
+          <span class="text-lg font-extrabold tracking-tight text-slate-900">BillTrack <span class="text-emerald-600">Hub</span></span>
+          <span class="hidden sm:block text-[11px] font-medium text-slate-500 -mt-1">Everyday money tools</span>
+        </div>
+      </a>
+
+      <!-- Right Controls: Nav Links + Currency Switcher -->
+      <div class="flex items-center gap-2 sm:gap-4">
+        <nav class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-600">
+          <a href="#journal" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Journal</a>
+          <a href="#calculators" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Calculators</a>
+          <a href="#comparison" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">Comparison</a>
+          <a href="#history" class="px-3 py-2 rounded-lg hover:bg-slate-100 hover:text-slate-900 transition">History</a>
+        </nav>
+
+        <div class="flex items-center gap-1.5 bg-slate-100 rounded-xl p-1 border border-slate-200">
+          <label for="currency-select" class="sr-only">Currency</label>
+          <select id="currency-select" class="bg-transparent text-xs sm:text-sm font-semibold text-slate-800 px-2 py-1 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500 cursor-pointer">
+            <option value="USD" selected>USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="GBP">GBP (£)</option>
+            <option value="CAD">CAD (C$)</option>
+            <option value="AUD">AUD (A$)</option>
+            <option value="INR">INR (₹)</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+    <!-- Hero Banner -->
+    <section class="bg-gradient-to-br from-emerald-900 via-teal-800 to-emerald-800 rounded-2xl p-6 sm:p-8 text-white shadow-md relative overflow-hidden">
+      <div class="relative z-10 max-w-3xl">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-semibold mb-3">
+          <span class="w-2 h-2 rounded-full bg-emerald-300"></span> Independent notes on money, markets &amp; everyday life
+        </span>
+        <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+          Money, markets and the ideas behind them.
+        </h1>
+        <p class="mt-2.5 text-sm sm:text-base text-emerald-100/90 leading-relaxed">
+          An independent space for financial thoughts, practical ideas and stories worth paying attention to. Read the journal, explore the numbers, and use the tools when you need them.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- Independent finance journal -->
+    <section id="journal" class="bt-journal bg-white border border-slate-200 rounded-2xl p-6 sm:p-9 space-y-7">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 border-b border-slate-200 pb-5">
+        <div>
+          <p class="text-xs uppercase tracking-[.18em] font-semibold text-emerald-700">The BillTrack journal</p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-slate-900 mt-2">A place to think about money.</h2>
+          <p class="text-sm text-slate-600 mt-2 max-w-2xl leading-7">Personal perspectives, financial ideas and news — written to make sense of what is happening, not just repeat the headlines.</p>
+        </div>
+        <span class="text-xs text-slate-500">Essays · Ideas · News</span>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
+        <article class="lg:col-span-7">
+          <div class="bt-feature-art"><span>THE BIGGER PICTURE</span></div>
+          <p class="text-xs uppercase tracking-widest text-emerald-700 font-semibold mt-5">Editor's note · Welcome</p>
+          <h3 class="text-2xl sm:text-3xl font-semibold leading-tight tracking-tight mt-2 text-slate-900">Not every money story is really about money.</h3>
+          <p class="text-sm text-slate-600 leading-7 mt-3 max-w-2xl">Behind prices, markets and financial decisions are people, incentives and ideas. This journal is where I explore those connections, share what I am learning and question the stories we often take for granted.</p>
+          <p class="text-xs text-slate-400 mt-4">A note from the publisher</p>
+        </article>
+        <div class="lg:col-span-5 border-t lg:border-t-0 lg:border-l border-slate-200 pt-6 lg:pt-0 lg:pl-7 space-y-6">
+          <div>
+            <p class="text-xs uppercase tracking-widest text-slate-400 font-semibold">01 / Personal thoughts</p>
+            <h3 class="text-xl font-semibold tracking-tight mt-2">The questions behind the numbers</h3>
+            <p class="text-sm text-slate-600 leading-6 mt-2">Opinions, observations and lessons from following money and business.</p>
+          </div>
+          <div class="border-t border-slate-200 pt-5">
+            <p class="text-xs uppercase tracking-widest text-slate-400 font-semibold">02 / Financial ideas</p>
+            <h3 class="text-xl font-semibold tracking-tight mt-2">Ideas worth examining</h3>
+            <p class="text-sm text-slate-600 leading-6 mt-2">Clear explanations of investing, economics, markets and personal finance.</p>
+          </div>
+          <div class="border-t border-slate-200 pt-5">
+            <p class="text-xs uppercase tracking-widest text-slate-400 font-semibold">03 / News &amp; analysis</p>
+            <h3 class="text-xl font-semibold tracking-tight mt-2">What happened — and why it matters</h3>
+            <p class="text-sm text-slate-600 leading-6 mt-2">Important financial and business developments, with context and links to original sources.</p>
+          </div>
+        </div>
+      </div>
+      <div class="bt-publishing-note rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div><p class="font-semibold text-slate-900">Your publishing desk</p><p class="text-sm text-slate-600 mt-1">The next step is a private writing dashboard, so you can draft, edit and publish from any device.</p></div>
+        <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 rounded-full px-3 py-2 whitespace-nowrap">CMS setup next</span>
+      </div>
+    </section>
+
+    <!-- Ad Slot 1: Top Banner (AdSense Ready) -->
+    <div class="w-full rounded-xl border border-dashed border-slate-300 bg-slate-100/80 px-4 py-3 text-center">
+      <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Advertisement</p>
+      <p class="text-xs text-slate-500 mt-0.5">Ad Space (Paste AdSense Code Here — Responsive Display Banner)</p>
+    </div>
+
+    <!-- Calculators Workspace -->
+    <section id="calculators" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Sidebar / Top Scrollable Tabs for 10 Calculators -->
+      <aside class="lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-slate-200 shadow-sm p-3 lg:sticky lg:top-20">
+        <div class="flex items-center justify-between px-2 pb-2 mb-1 border-b border-slate-100">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500">10 Bill Calculators</h2>
+          <span class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full" id="active-calc-badge">1 / 10</span>
+        </div>
+        <div id="calc-nav" class="flex lg:flex-col gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </aside>
+
+      <!-- Active Calculator Card + Dynamic Explanation & FAQ -->
+      <div class="lg:col-span-8 xl:col-span-9 space-y-6">
+
+        <!-- Calculator Panel -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="p-5 sm:p-6 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50/50">
+            <div>
+              <h2 id="calc-title" class="text-xl sm:text-2xl font-bold text-slate-900">Electricity Bill Calculator</h2>
+              <p id="calc-subtitle" class="text-sm text-slate-500 mt-0.5">Calculate monthly kWh usage and bill from meter readings.</p>
+            </div>
+            <span class="inline-flex items-center self-start sm:self-center text-xs font-semibold px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-100">
+              Auto-saves to History
+            </span>
+          </div>
+
+          <form id="calc-form" class="p-5 sm:p-6 space-y-5">
+            <!-- Dynamic Calculator Inputs -->
+            <div id="calc-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+            <!-- Date & Optional Note Row -->
+            <div class="pt-4 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="entry-date" class="block text-xs font-semibold text-slate-700 mb-1.5">Record Date</label>
+                <input type="date" id="entry-date" required class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 focus:outline-none" />
+              </div>
+              <div>
+                <label for="entry-note" class="block text-xs font-semibold text-slate-700 mb-1.5">Optional Note / Label</label>
+                <input type="text" id="entry-note" placeholder="e.g., Home meter, April rent..." maxlength="80" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Action Buttons & Live Result -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+              <div class="flex flex-wrap gap-2.5">
+                <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-semibold text-sm px-5 py-3 shadow-sm transition cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  Calculate &amp; Save
+                </button>
+                <button type="button" id="preview-btn" class="inline-flex items-center justify-center rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm px-4 py-3 transition cursor-pointer">
+                  Preview Only
+                </button>
+                <button type="button" id="reset-form-btn" class="inline-flex items-center justify-center rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 font-medium text-sm px-4 py-3 transition cursor-pointer">
+                  Reset
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <!-- Result Box -->
+          <div id="result-box" class="mx-5 sm:mx-6 mb-6 rounded-2xl bg-gradient-to-r from-emerald-50 to-teal-50 border border-emerald-200 p-5 hidden">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p id="result-label" class="text-xs font-bold uppercase tracking-wider text-emerald-700">Estimated Total</p>
+                <p id="result-value" class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-1">$ 0.00</p>
+              </div>
+              <div id="result-badge" class="inline-flex items-center self-start sm:self-center text-xs font-semibold px-3 py-1.5 rounded-full bg-white text-emerald-700 border border-emerald-200 shadow-sm">
+                Saved to Browser
+              </div>
+            </div>
+            <div id="result-breakdown" class="mt-4 pt-3 border-t border-emerald-200/70 grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm"></div>
+          </div>
+        </div>
+
+        <!-- Ad Slot 2: Below Calculator (AdSense Ready) -->
+        <div class="w-full rounded-xl border border-dashed border-slate-300 bg-slate-100/80 px-4 py-5 text-center">
+          <p class="text-[11px] uppercase tracking-wider font-semibold text-slate-400">Advertisement</p>
+          <p class="text-xs text-slate-500 mt-0.5">Ad Space (Paste AdSense Code Here — In-Article / Rectangle Unit)</p>
+        </div>
+
+        <!-- Dynamic How It Works, Example & FAQs (AdSense Content Depth) -->
+        <article class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+          <div>
+            <h3 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <span class="w-2 h-5 rounded-full bg-emerald-500 inline-block"></span>
+              How This Calculator Works
+            </h3>
+            <p id="info-formula" class="mt-2 text-sm text-slate-600 leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-200 font-medium"></p>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wide">Worked Example</h4>
+            <p id="info-example" class="mt-1.5 text-sm text-slate-600 leading-relaxed"></p>
+          </div>
+          <div>
+            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-2.5">Frequently Asked Questions</h4>
+            <div id="info-faqs" class="space-y-2.5"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Month-over-Month Comparison Dashboard -->
+    <section id="comparison" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">This Month vs. Last Month</h2>
+          <p class="text-sm text-slate-500">See how your saved expenses compare with the previous calendar month.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <label for="compare-filter" class="text-xs font-semibold text-slate-600">Scope:</label>
+          <select id="compare-filter" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs sm:text-sm font-semibold text-slate-800 focus:border-emerald-500 focus:outline-none">
+            <option value="all">All Calculators Combined</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+          <p id="kpi-this-label" class="text-xs font-semibold text-slate-500 uppercase">This Month</p>
+          <p id="kpi-this-val" class="text-2xl font-extrabold text-slate-900 mt-1">$ 0.00</p>
+          <p id="kpi-this-count" class="text-xs text-slate-500 mt-1">0 saved entries</p>
+        </div>
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+          <p id="kpi-last-label" class="text-xs font-semibold text-slate-500 uppercase">Last Month</p>
+          <p id="kpi-last-val" class="text-2xl font-extrabold text-slate-900 mt-1">$ 0.00</p>
+          <p id="kpi-last-count" class="text-xs text-slate-500 mt-1">0 saved entries</p>
+        </div>
+        <div class="rounded-2xl bg-slate-50 border border-slate-200 p-4">
+          <p class="text-xs font-semibold text-slate-500 uppercase">Difference (Delta)</p>
+          <p id="kpi-delta-val" class="text-2xl font-extrabold text-slate-900 mt-1">$ 0.00</p>
+          <p id="kpi-delta-note" class="text-xs text-slate-500 mt-1">vs. previous month</p>
+        </div>
+        <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-4">
+          <p class="text-xs font-semibold text-emerald-700 uppercase">% Change</p>
+          <p id="kpi-pct-val" class="text-2xl font-extrabold text-emerald-800 mt-1">0.0%</p>
+          <p id="kpi-pct-note" class="text-xs text-emerald-700 mt-1">Month-over-month trend</p>
+        </div>
+      </div>
+
+      <!-- Pure CSS/SVG Bar Chart Comparison -->
+      <div class="rounded-2xl border border-slate-200 p-5 bg-slate-50/50">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="text-sm font-bold text-slate-800">Visual Spend Comparison</h3>
+          <span class="text-xs text-slate-500">Scaled automatically to highest month</span>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
+              <span id="bar-last-label">Last Month</span>
+              <span id="bar-last-amount">$ 0.00</span>
+            </div>
+            <div class="w-full h-7 bg-slate-200 rounded-full overflow-hidden">
+              <div id="bar-last-fill" class="h-full bg-slate-500 rounded-full bar-transition" style="width: 0%;"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
+              <span id="bar-this-label">This Month</span>
+              <span id="bar-this-amount">$ 0.00</span>
+            </div>
+            <div class="w-full h-7 bg-emerald-100 rounded-full overflow-hidden">
+              <div id="bar-this-fill" class="h-full bg-emerald-600 rounded-full bar-transition" style="width: 0%;"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Previous Data History Table -->
+    <section id="history" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 space-y-4">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900">Previous Data History</h2>
+          <p class="text-sm text-slate-500">Your entries are saved in this browser on this device. Export a backup whenever you need one.</p>
+        </div>
+
+        <!-- Export / Import / Clear Buttons -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" id="export-btn" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold px-3.5 py-2 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Export JSON
+          </button>
+          <label for="import-file" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-semibold px-3.5 py-2 transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            Import JSON
+            <input type="file" id="import-file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button type="button" id="clear-history-btn" class="inline-flex items-center gap-1.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs sm:text-sm font-semibold px-3.5 py-2 transition cursor-pointer">
+            Clear History
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline Confirm Banner for Clear History (No confirm()) -->
+      <div id="clear-confirm-banner" class="hidden rounded-xl bg-red-50 border border-red-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p class="text-sm font-medium text-red-800">Delete all saved calculation history from this browser? This cannot be undone.</p>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="confirm-clear-yes" class="px-3.5 py-1.5 rounded-lg bg-red-600 hover:bg-red-700 text-white text-xs font-semibold cursor-pointer">Yes, Delete All</button>
+          <button type="button" id="confirm-clear-no" class="px-3.5 py-1.5 rounded-lg bg-white border border-red-200 text-red-700 text-xs font-semibold cursor-pointer">Cancel</button>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <div>
+          <label for="filter-calc" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Filter by Calculator</label>
+          <select id="filter-calc" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none">
+            <option value="all">All Calculators</option>
+          </select>
+        </div>
+        <div>
+          <label for="filter-month" class="block text-[11px] font-bold uppercase text-slate-500 mb-1">Filter by Month</label>
+          <select id="filter-month" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm text-slate-800 focus:border-emerald-500 focus:outline-none">
+            <option value="all">All Months</option>
+          </select>
+        </div>
+        <div class="flex items-end">
+          <p id="history-count-label" class="text-xs font-medium text-slate-500 pb-2.5">Showing 0 entries</p>
+        </div>
+      </div>
+
+      <!-- Responsive Table -->
+      <div class="overflow-x-auto rounded-xl border border-slate-200">
+        <table class="min-w-full divide-y divide-slate-200 text-sm">
+          <thead class="bg-slate-50 text-left text-xs font-bold uppercase tracking-wider text-slate-500">
+            <tr>
+              <th class="px-4 py-3">Date</th>
+              <th class="px-4 py-3">Calculator</th>
+              <th class="px-4 py-3">Note / Summary</th>
+              <th class="px-4 py-3 text-right">Amount</th>
+              <th class="px-4 py-3 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="history-tbody" class="divide-y divide-slate-100 bg-white">
+            <tr>
+              <td colspan="5" class="px-4 py-8 text-center text-slate-500 text-sm">
+                No saved calculations yet. Use any calculator above and click <strong>Calculate &amp; Save</strong>.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer with Policy Modals -->
+  <footer class="bg-white border-t border-slate-200 mt-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="text-sm font-bold text-slate-900">BillTrack <span class="text-emerald-600">Hub</span></p>
+        <p class="text-xs text-slate-500 mt-0.5">© <span id="footer-year"></span> BillTrack Hub. Independent financial writing, ideas, news and practical money tools.</p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4 text-sm font-medium text-slate-600">
+        <button type="button" data-modal="about" class="hover:text-emerald-700 transition cursor-pointer">About</button>
+        <button type="button" data-modal="contact" class="hover:text-emerald-700 transition cursor-pointer">Contact</button>
+        <button type="button" data-modal="privacy" class="hover:text-emerald-700 transition cursor-pointer">Privacy Policy</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Accessible Modal Overlay -->
+  <div id="modal-overlay" class="fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[85vh] flex flex-col">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="modal-title" class="text-lg font-bold text-slate-900">About</h3>
+        <button type="button" id="modal-close" class="w-8 h-8 rounded-lg hover:bg-slate-100 text-slate-500 flex items-center justify-center cursor-pointer" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="p-5 overflow-y-auto text-sm text-slate-600 leading-relaxed space-y-3"></div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'billtrack_hub_history_v1';
+      const CURRENCY_KEY = 'billtrack_hub_currency_v1';
+
+      const CURRENCIES = {
+        USD: { symbol: '$', name: 'US Dollar' },
+        EUR: { symbol: '€', name: 'Euro' },
+        GBP: { symbol: '£', name: 'British Pound' },
+        CAD: { symbol: 'C$', name: 'Canadian Dollar' },
+        AUD: { symbol: 'A$', name: 'Australian Dollar' },
+        INR: { symbol: '₹', name: 'Indian Rupee' }
+      };
+
+      // Definition of all 10 Bill Calculators
+      const CALCULATORS = [
+        {
+          id: 'electricity',
+          name: 'Electricity Bill',
+          shortName: 'Electricity',
+          subtitle: 'Calculate monthly kWh usage and estimated bill from meter readings.',
+          icon: '⚡',
+          resultLabel: 'Estimated Electricity Bill',
+          fields: [
+            { id: 'prev', label: 'Previous Meter Reading (kWh)', type: 'number', step: 'any', min: 0, value: 1200, placeholder: '1200' },
+            { id: 'curr', label: 'Current Meter Reading (kWh)', type: 'number', step: 'any', min: 0, value: 1450, placeholder: '1450' },
+            { id: 'rate', label: 'Rate per kWh', type: 'number', step: 'any', min: 0, value: 2.5, placeholder: '2.50' },
+            { id: 'fee', label: 'Fixed Service Fee', type: 'number', step: 'any', min: 0, value: 25, placeholder: '25' }
+          ],
+          compute: (v, fmt) => {
+            const units = Math.max(0, v.curr - v.prev);
+            const usageCost = units * v.rate;
+            const total = usageCost + v.fee;
+            return {
+              total,
+              summary: `${units.toFixed(1)} kWh used @ ${fmt(v.rate)}/kWh`,
+              breakdown: [
+                { label: 'Units Consumed', value: `${units.toFixed(1)} kWh` },
+                { label: 'Usage Cost', value: fmt(usageCost) },
+                { label: 'Fixed Fee', value: fmt(v.fee) }
+              ]
+            };
+          },
+          formula: 'Total Bill = ((Current Reading − Previous Reading) × Rate per kWh) + Fixed Service Fee',
+          example: 'If your previous reading was 1,200 kWh, current reading is 1,450 kWh (250 kWh used), rate is 2.50 per kWh, and service fee is 25, your bill is (250 × 2.50) + 25 = 650.00.',
+          faqs: [
+            { q: 'Why did my electricity bill jump this month?', a: 'Compare your kWh units used in the Previous Data History table. High-wattage appliances like electric stoves, water heaters, and heaters usually drive spikes.' },
+            { q: 'Are progressive utility tiers supported?', a: 'Enter your average effective rate per kWh for a quick estimate, or calculate each tier separately and log them with notes.' }
+          ]
+        },
+        {
+          id: 'water',
+          name: 'Water Bill',
+          shortName: 'Water',
+          subtitle: 'Track cubic meters or units consumed between water meter readings.',
+          icon: '💧',
+          resultLabel: 'Estimated Water Bill',
+          fields: [
+            { id: 'prev', label: 'Previous Reading (units / m³)', type: 'number', step: 'any', min: 0, value: 340 },
+            { id: 'curr', label: 'Current Reading (units / m³)', type: 'number', step: 'any', min: 0, value: 358 },
+            { id: 'rate', label: 'Rate per Unit', type: 'number', step: 'any', min: 0, value: 12 },
+            { id: 'fee', label: 'Service / Sanitation Fee', type: 'number', step: 'any', min: 0, value: 40 }
+          ],
+          compute: (v, fmt) => {
+            const units = Math.max(0, v.curr - v.prev);
+            const usageCost = units * v.rate;
+            const total = usageCost + v.fee;
+            return {
+              total,
+              summary: `${units.toFixed(1)} units used`,
+              breakdown: [
+                { label: 'Water Used', value: `${units.toFixed(1)} units` },
+                { label: 'Usage Cost', value: fmt(usageCost) },
+                { label: 'Service Fee', value: fmt(v.fee) }
+              ]
+            };
+          },
+          formula: 'Total Water Bill = ((Current Reading − Previous Reading) × Rate per Unit) + Service Fee',
+          example: 'Using 18 units (358 − 340) at 12 per unit plus a 40 service fee gives (18 × 12) + 40 = 256.00.',
+          faqs: [
+            { q: 'How can I spot a hidden water leak?', a: 'Save every monthly reading. A sudden jump in units used without extra household activity often points to a leaking toilet or pipe.' },
+            { q: 'Can I use gallons instead of cubic meters?', a: 'Yes—just make sure your meter reading and rate use the exact same unit.' }
+          ]
+        },
+        {
+          id: 'rent-split',
+          name: 'Rent & Roommate Split',
+          shortName: 'Rent Split',
+          subtitle: 'Split shared rent and utilities equally or apply a custom percentage share.',
+          icon: '🏠',
+          resultLabel: 'Your Share to Pay',
+          fields: [
+            { id: 'totalBill', label: 'Total Shared Rent & Utilities', type: 'number', step: 'any', min: 0, value: 18000 },
+            { id: 'people', label: 'Number of Roommates', type: 'number', step: '1', min: 1, value: 3 },
+            { id: 'mode', label: 'Split Method', type: 'select', options: [{ v: 'equal', t: 'Equal Split' }, { v: 'custom', t: 'Custom % Share' }], value: 'equal' },
+            { id: 'customPct', label: 'Your Custom % (if custom)', type: 'number', step: 'any', min: 0, max: 100, value: 40 }
+          ],
+          compute: (v, fmt) => {
+            const people = Math.max(1, Math.round(v.people));
+            let yourShare = 0;
+            let note = '';
+            if (v.mode === 'custom') {
+              const pct = Math.min(100, Math.max(0, v.customPct));
+              yourShare = (v.totalBill * pct) / 100;
+              note = `Custom ${pct}% of ${fmt(v.totalBill)}`;
+            } else {
+              yourShare = v.totalBill / people;
+              note = `Equal split among ${people} people`;
+            }
+            return {
+              total: yourShare,
+              summary: note,
+              breakdown: [
+                { label: 'Total Bill', value: fmt(v.totalBill) },
+                { label: 'Roommates', value: `${people}` },
+                { label: 'Remaining Pool', value: fmt(Math.max(0, v.totalBill - yourShare)) }
+              ]
+            };
+          },
+          formula: 'Equal: Total ÷ Number of Roommates | Custom: Total × (Your Share % ÷ 100)',
+          example: 'A shared bill of 18,000 split equally among 3 roommates equals 6,000 each. With a 40% custom share for a larger bedroom, your share is 7,200.',
+          faqs: [
+            { q: 'Should utilities be included with rent?', a: 'Adding electricity, water, and internet into one monthly total keeps roommate tracking simple and transparent.' },
+            { q: 'Can I save my share each month?', a: 'Yes, clicking Calculate & Save records your personal share so month-over-month comparisons stay accurate.' }
+          ]
+        },
+        {
+          id: 'restaurant',
+          name: 'Restaurant Bill & Tip Splitter',
+          shortName: 'Dining Tip',
+          subtitle: 'Split a restaurant check with tax and tip calculated per person.',
+          icon: '🍽️',
+          resultLabel: 'Total Bill (Per Person Highlighted)',
+          fields: [
+            { id: 'subtotal', label: 'Meal Subtotal', type: 'number', step: 'any', min: 0, value: 1500 },
+            { id: 'taxPct', label: 'Tax / VAT (%)', type: 'number', step: 'any', min: 0, value: 15 },
+            { id: 'tipPct', label: 'Tip (%)', type: 'number', step: 'any', min: 0, value: 10 },
+            { id: 'people', label: 'Number of People', type: 'number', step: '1', min: 1, value: 4 }
+          ],
+          compute: (v, fmt) => {
+            const people = Math.max(1, Math.round(v.people));
+            const tax = (v.subtotal * v.taxPct) / 100;
+            const tip = (v.subtotal * v.tipPct) / 100;
+            const grandTotal = v.subtotal + tax + tip;
+            const perPerson = grandTotal / people;
+            return {
+              total: grandTotal,
+              summary: `${fmt(perPerson)} each (${people} people)`,
+              breakdown: [
+                { label: 'Tax Amount', value: fmt(tax) },
+                { label: 'Tip Amount', value: fmt(tip) },
+                { label: 'Per Person', value: fmt(perPerson) }
+              ]
+            };
+          },
+          formula: 'Grand Total = Subtotal + (Subtotal × Tax%) + (Subtotal × Tip%) | Per Person = Grand Total ÷ People',
+          example: 'A 1,500 meal with 15% tax (225) and 10% tip (150) totals 1,875. Split 4 ways, each person pays 468.75.',
+          faqs: [
+            { q: 'Is the tip calculated on pre-tax subtotal?', a: 'Yes, this calculator computes tip on the meal subtotal before tax, which is standard practice.' },
+            { q: 'What if I am paying alone?', a: 'Leave Number of People set to 1 to see your total dining expense.' }
+          ]
+        },
+        {
+          id: 'household',
+          name: 'Monthly Household Bills',
+          shortName: 'Household',
+          subtitle: 'Add up all recurring monthly bills in one complete snapshot.',
+          icon: '📋',
+          resultLabel: 'Total Monthly Household Spend',
+          fields: [
+            { id: 'rent', label: 'Rent / Mortgage', type: 'number', step: 'any', min: 0, value: 10000 },
+            { id: 'electricity', label: 'Electricity', type: 'number', step: 'any', min: 0, value: 650 },
+            { id: 'water', label: 'Water', type: 'number', step: 'any', min: 0, value: 250 },
+            { id: 'internet', label: 'Internet / Wi-Fi', type: 'number', step: 'any', min: 0, value: 1200 },
+            { id: 'phone', label: 'Phone / Mobile Data', type: 'number', step: 'any', min: 0, value: 500 },
+            { id: 'groceries', label: 'Groceries / Food', type: 'number', step: 'any', min: 0, value: 6000 },
+            { id: 'other', label: 'Other Bills', type: 'number', step: 'any', min: 0, value: 800 }
+          ],
+          compute: (v, fmt) => {
+            const total = v.rent + v.electricity + v.water + v.internet + v.phone + v.groceries + v.other;
+            const utilities = v.electricity + v.water + v.internet + v.phone;
+            return {
+              total,
+              summary: `Rent ${fmt(v.rent)} • Utilities ${fmt(utilities)}`,
+              breakdown: [
+                { label: 'Housing', value: fmt(v.rent) },
+                { label: 'Utilities & Telecom', value: fmt(utilities) },
+                { label: 'Food & Other', value: fmt(v.groceries + v.other) }
+              ]
+            };
+          },
+          formula: 'Total Monthly Bills = Rent + Electricity + Water + Internet + Phone + Groceries + Other',
+          example: 'If rent is 10,000, utilities/telecom total 2,600, groceries are 6,000, and other bills are 800, your monthly total is 19,400.',
+          faqs: [
+            { q: 'How often should I save this tracker?', a: 'Log it once at the end of every month to watch your full living cost trend clearly over time.' },
+            { q: 'Can I leave unused fields at 0?', a: 'Yes, simply set any category that does not apply to you to 0.' }
+          ]
+        },
+        {
+          id: 'phone-data',
+          name: 'Phone, Data & Internet',
+          shortName: 'Phone & Data',
+          subtitle: 'Estimate telecom bills including base plans, extra GB, and fees.',
+          icon: '📱',
+          resultLabel: 'Total Telecom Bill',
+          fields: [
+            { id: 'base', label: 'Base Monthly Plan', type: 'number', step: 'any', min: 0, value: 800 },
+            { id: 'extraGb', label: 'Extra Data Used (GB)', type: 'number', step: 'any', min: 0, value: 5 },
+            { id: 'rateGb', label: 'Rate per Extra GB', type: 'number', step: 'any', min: 0, value: 45 },
+            { id: 'fees', label: 'Taxes / Extra Fees', type: 'number', step: 'any', min: 0, value: 120 }
+          ],
+          compute: (v, fmt) => {
+            const extraCost = v.extraGb * v.rateGb;
+            const total = v.base + extraCost + v.fees;
+            return {
+              total,
+              summary: `${v.extraGb} extra GB @ ${fmt(v.rateGb)}/GB`,
+              breakdown: [
+                { label: 'Base Plan', value: fmt(v.base) },
+                { label: 'Extra Data Cost', value: fmt(extraCost) },
+                { label: 'Taxes / Fees', value: fmt(v.fees) }
+              ]
+            };
+          },
+          formula: 'Total Telecom Bill = Base Plan + (Extra Data GB × Rate per GB) + Taxes/Fees',
+          example: 'With an 800 base plan, 5 extra GB at 45/GB (225), and 120 in taxes/fees, your bill equals 1,145.',
+          faqs: [
+            { q: 'How do I know if I should upgrade my plan?', a: 'If you pay extra data charges for 2 or 3 consecutive months, upgrading to a larger bundle is usually cheaper.' },
+            { q: 'Can this track home Wi-Fi bills too?', a: 'Yes, set Extra Data to 0 and record your monthly internet package with a note.' }
+          ]
+        },
+        {
+          id: 'fuel',
+          name: 'Fuel / Commute Cost',
+          shortName: 'Fuel Cost',
+          subtitle: 'Calculate monthly driving or commute fuel expenses.',
+          icon: '⛽',
+          resultLabel: 'Estimated Monthly Fuel Cost',
+          fields: [
+            { id: 'distance', label: 'Monthly Distance (km)', type: 'number', step: 'any', min: 0, value: 600 },
+            { id: 'efficiency', label: 'Fuel Efficiency (km / L)', type: 'number', step: 'any', min: 0.1, value: 12 },
+            { id: 'price', label: 'Fuel Price per Liter', type: 'number', step: 'any', min: 0, value: 95 }
+          ],
+          compute: (v, fmt) => {
+            const eff = Math.max(0.1, v.efficiency);
+            const liters = v.distance / eff;
+            const total = liters * v.price;
+            return {
+              total,
+              summary: `${liters.toFixed(1)} L needed for ${v.distance} km`,
+              breakdown: [
+                { label: 'Fuel Needed', value: `${liters.toFixed(1)} L` },
+                { label: 'Cost per km', value: fmt(total / Math.max(1, v.distance)) },
+                { label: 'Fuel Price/L', value: fmt(v.price) }
+              ]
+            };
+          },
+          formula: 'Monthly Fuel Cost = (Monthly Distance ÷ Fuel Efficiency km/L) × Price per Liter',
+          example: 'Driving 600 km in a car getting 12 km/L uses 50 liters. At 95 per liter, your monthly fuel cost is 4,750.',
+          faqs: [
+            { q: 'How can I find my car’s km/L efficiency?', a: 'Divide the kilometers driven between two full fill-ups by the liters needed to refill the tank.' },
+            { q: 'Does city traffic affect fuel cost?', a: 'Yes, heavy stop-and-go traffic lowers efficiency, increasing your cost per kilometer.' }
+          ]
+        },
+        {
+          id: 'tax-vat',
+          name: 'Tax / VAT / Discount Invoice',
+          shortName: 'VAT Invoice',
+          subtitle: 'Add or remove VAT/sales tax and apply discounts for invoices.',
+          icon: '🧾',
+          resultLabel: 'Final Invoice Total',
+          fields: [
+            { id: 'amount', label: 'Base / Gross Amount', type: 'number', step: 'any', min: 0, value: 5000 },
+            { id: 'discountPct', label: 'Discount (%)', type: 'number', step: 'any', min: 0, max: 100, value: 5 },
+            { id: 'taxPct', label: 'VAT / Tax (%)', type: 'number', step: 'any', min: 0, value: 15 },
+            { id: 'mode', label: 'Calculation Mode', type: 'select', options: [{ v: 'add', t: 'Add VAT to Amount' }, { v: 'remove', t: 'Remove VAT from Gross' }], value: 'add' }
+          ],
+          compute: (v, fmt) => {
+            const discountAmt = (v.amount * Math.min(100, Math.max(0, v.discountPct))) / 100;
+            const afterDiscount = v.amount - discountAmt;
+            let net = afterDiscount;
+            let taxAmt = 0;
+            let finalTotal = afterDiscount;
+            if (v.mode === 'add') {
+              taxAmt = (afterDiscount * v.taxPct) / 100;
+              finalTotal = afterDiscount + taxAmt;
+            } else {
+              net = afterDiscount / (1 + v.taxPct / 100);
+              taxAmt = afterDiscount - net;
+              finalTotal = net;
+            }
+            return {
+              total: finalTotal,
+              summary: v.mode === 'add' ? `Added ${v.taxPct}% VAT` : `Removed ${v.taxPct}% VAT (Net shown)`,
+              breakdown: [
+                { label: 'Discount', value: fmt(discountAmt) },
+                { label: 'VAT / Tax Portion', value: fmt(taxAmt) },
+                { label: 'Net Before VAT', value: fmt(net) }
+              ]
+            };
+          },
+          formula: 'Add VAT: (Amount − Discount) × (1 + VAT%) | Remove VAT: Gross ÷ (1 + VAT%)',
+          example: 'Adding 15% VAT to 5,000 after a 5% discount (4,750) adds 712.50 tax for a final invoice of 5,462.50.',
+          faqs: [
+            { q: 'When should I use Remove VAT mode?', a: 'Use Remove VAT when a receipt already includes tax and you want to find the original pre-tax net price.' },
+            { q: 'Is discount applied before tax?', a: 'Yes, the discount is applied first before adding or extracting VAT.' }
+          ]
+        },
+        {
+          id: 'loan',
+          name: 'Loan / Installment Payoff',
+          shortName: 'Loan Payoff',
+          subtitle: 'Estimate monthly installment payments and total interest paid.',
+          icon: '🏦',
+          resultLabel: 'Monthly Installment Payment',
+          fields: [
+            { id: 'principal', label: 'Loan Principal Amount', type: 'number', step: 'any', min: 0, value: 100000 },
+            { id: 'rate', label: 'Annual Interest Rate (%)', type: 'number', step: 'any', min: 0, value: 14 },
+            { id: 'months', label: 'Term (Months)', type: 'number', step: '1', min: 1, value: 24 }
+          ],
+          compute: (v, fmt) => {
+            const P = v.principal;
+            const n = Math.max(1, Math.round(v.months));
+            const r = v.rate / 100 / 12;
+            let monthly = 0;
+            if (r === 0) {
+              monthly = P / n;
+            } else {
+              monthly = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+            }
+            const totalPaid = monthly * n;
+            const totalInterest = Math.max(0, totalPaid - P);
+            return {
+              total: monthly,
+              summary: `${n} months @ ${v.rate}% APR`,
+              breakdown: [
+                { label: 'Total Repaid', value: fmt(totalPaid) },
+                { label: 'Total Interest', value: fmt(totalInterest) },
+                { label: 'Principal', value: fmt(P) }
+              ]
+            };
+          },
+          formula: 'Monthly Payment = P × [r(1 + r)ⁿ] ÷ [(1 + r)ⁿ − 1], where r = Annual Rate ÷ 12',
+          example: 'A 100,000 loan at 14% annual interest over 24 months has a monthly installment of about 4,801.29 and total interest of ~15,231.',
+          faqs: [
+            { q: 'What happens if the interest rate is 0%?', a: 'The calculator divides the principal evenly across the number of months.' },
+            { q: 'Does this include bank processing fees?', a: 'No, this calculates standard amortized principal and interest only.' }
+          ]
+        },
+        {
+          id: 'appliance',
+          name: 'Appliance Energy Cost',
+          shortName: 'Appliance',
+          subtitle: 'Find out how much one device adds to your monthly electric bill.',
+          icon: '🔌',
+          resultLabel: 'Monthly Appliance Cost',
+          fields: [
+            { id: 'watts', label: 'Appliance Power (Watts)', type: 'number', step: 'any', min: 0, value: 1500 },
+            { id: 'hours', label: 'Hours Used per Day', type: 'number', step: 'any', min: 0, max: 24, value: 2 },
+            { id: 'days', label: 'Days Used per Month', type: 'number', step: '1', min: 1, max: 31, value: 30 },
+            { id: 'rate', label: 'Electricity Rate per kWh', type: 'number', step: 'any', min: 0, value: 2.5 }
+          ],
+          compute: (v, fmt) => {
+            const kwhMonth = (v.watts * v.hours * v.days) / 1000;
+            const total = kwhMonth * v.rate;
+            return {
+              total,
+              summary: `${v.watts}W × ${v.hours}h/day (${kwhMonth.toFixed(1)} kWh/mo)`,
+              breakdown: [
+                { label: 'Monthly Usage', value: `${kwhMonth.toFixed(1)} kWh` },
+                { label: 'Daily Cost', value: fmt(total / Math.max(1, v.days)) },
+                { label: 'Yearly Est.', value: fmt(total * 12) }
+              ]
+            };
+          },
+          formula: 'Monthly kWh = (Watts × Hours/Day × Days/Month) ÷ 1,000 | Cost = Monthly kWh × Rate',
+          example: 'A 1,500W heater running 2 hours/day for 30 days uses 90 kWh. At 2.50 per kWh, it adds 225.00 to your monthly bill.',
+          faqs: [
+            { q: 'Where do I find an appliance’s wattage?', a: 'Check the small sticker on the back or bottom of the device, or in its user manual.' },
+            { q: 'Which home appliances cost the most?', a: 'Heating and cooling devices (electric stoves, water heaters, space heaters, irons, ACs) typically use far more power than LED lights or phones.' }
+          ]
+        }
+      ];
+
+      // State
+      let activeCalcId = CALCULATORS[0].id;
+      let currentCurrency = localStorage.getItem(CURRENCY_KEY);
+      if (!CURRENCIES[currentCurrency]) {
+        currentCurrency = 'USD';
+      }
+      let historyRecords = [];
+
+      // Load history safely
+      function loadHistory() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          historyRecords = Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          historyRecords = [];
+        }
+      }
+
+      function saveHistory() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(historyRecords));
+        } catch (err) {
+          showToast('Could not save to browser storage (storage may be full).', 'error');
+        }
+      }
+
+      function formatMoney(amount) {
+        const cur = CURRENCIES[currentCurrency] || CURRENCIES.USD;
+        const safeNum = Number.isFinite(amount) ? amount : 0;
+        const formatted = safeNum.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        return `${cur.symbol} ${formatted}`;
+      }
+
+      function getTodayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return `${y}-${m}-${day}`;
+      }
+
+      function formatMonthLabel(ym) {
+        if (!ym || !/^\d{4}-\d{2}$/.test(ym)) return ym || '';
+        const [y, m] = ym.split('-');
+        const dt = new Date(Number(y), Number(m) - 1, 1);
+        return dt.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+      }
+
+      function showToast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const toast = document.createElement('div');
+        const colors = type === 'error'
+          ? 'bg-red-600 text-white'
+          : type === 'info'
+            ? 'bg-slate-800 text-white'
+            : 'bg-emerald-700 text-white';
+        toast.className = `${colors} pointer-events-auto rounded-xl px-4 py-3 text-sm font-medium shadow-lg transition-all duration-300 translate-y-2 opacity-0`;
+        toast.textContent = message;
+        container.appendChild(toast);
+        requestAnimationFrame(() => {
+          toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+        setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => toast.remove(), 300);
+        }, 3000);
+      }
+
+      function getActiveCalc() {
+        return CALCULATORS.find((c) => c.id === activeCalcId) || CALCULATORS[0];
+      }
+
+      // Render Calculator Sidebar/Tabs
+      function renderCalcNav() {
+        const nav = document.getElementById('calc-nav');
+        nav.innerHTML = '';
+        CALCULATORS.forEach((calc, idx) => {
+          const isActive = calc.id === activeCalcId;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-left text-sm font-semibold whitespace-nowrap lg:whitespace-normal transition shrink-0 cursor-pointer ${
+            isActive
+              ? 'bg-emerald-600 text-white shadow-sm'
+              : 'text-slate-700 hover:bg-slate-100'
+          }`;
+          btn.innerHTML = `<span class="text-base leading-none">${calc.icon}</span><span class="truncate">${calc.shortName}</span>`;
+          btn.addEventListener('click', () => {
+            activeCalcId = calc.id;
+            renderCalcNav();
+            renderActiveCalculator();
+            document.getElementById('active-calc-badge').textContent = `${idx + 1} / ${CALCULATORS.length}`;
+          });
+          nav.appendChild(btn);
+        });
+      }
+
+      // Render active calculator form + info/FAQ section
+      function renderActiveCalculator() {
+        const calc = getActiveCalc();
+        document.getElementById('calc-title').textContent = `${calc.icon} ${calc.name}`;
+        document.getElementById('calc-subtitle').textContent = calc.subtitle;
+
+        const fieldsEl = document.getElementById('calc-fields');
+        fieldsEl.innerHTML = '';
+        calc.fields.forEach((f) => {
+          const wrap = document.createElement('div');
+          const label = document.createElement('label');
+          label.htmlFor = `field-${f.id}`;
+          label.className = 'block text-xs font-semibold text-slate-700 mb-1.5';
+          label.textContent = f.label;
+          wrap.appendChild(label);
+
+          if (f.type === 'select') {
+            const sel = document.createElement('select');
+            sel.id = `field-${f.id}`;
+            sel.className = 'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 focus:outline-none';
+            f.options.forEach((opt) => {
+              const o = document.createElement('option');
+              o.value = opt.v;
+              o.textContent = opt.t;
+              if (opt.v === f.value) o.selected = true;
+              sel.appendChild(o);
+            });
+            wrap.appendChild(sel);
+          } else {
+            const inp = document.createElement('input');
+            inp.type = 'number';
+            inp.id = `field-${f.id}`;
+            inp.step = f.step || 'any';
+            if (f.min !== undefined) inp.min = f.min;
+            if (f.max !== undefined) inp.max = f.max;
+            inp.value = f.value;
+            inp.placeholder = f.placeholder || '0';
+            inp.required = true;
+            inp.className = 'w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 focus:outline-none';
+            wrap.appendChild(inp);
+          }
+          fieldsEl.appendChild(wrap);
+        });
+
+        // Reset date default to today if empty
+        const dateEl = document.getElementById('entry-date');
+        if (!dateEl.value) dateEl.value = getTodayISO();
+
+        // Hide previous result box when switching calculators
+        document.getElementById('result-box').classList.add('hidden');
+
+        // Dynamic How It Works + Example + FAQs
+        document.getElementById('info-formula').textContent = calc.formula;
+        document.getElementById('info-example').textContent = calc.example;
+        const faqsEl = document.getElementById('info-faqs');
+        faqsEl.innerHTML = '';
+        calc.faqs.forEach((faq) => {
+          const card = document.createElement('div');
+          card.className = 'rounded-xl border border-slate-200 p-3.5 bg-slate-50/70';
+          card.innerHTML = `<p class="text-sm font-bold text-slate-800">${faq.q}</p><p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">${faq.a}</p>`;
+          faqsEl.appendChild(card);
+        });
+      }
+
+      function readFormValues(calc) {
+        const values = {};
+        calc.fields.forEach((f) => {
+          const el = document.getElementById(`field-${f.id}`);
+          if (!el) return;
+          values[f.id] = f.type === 'select' ? el.value : parseFloat(el.value) || 0;
+        });
+        return values;
+      }
+
+      function runCalculation(shouldSave) {
+        const calc = getActiveCalc();
+        const values = readFormValues(calc);
+        const res = calc.compute(values, formatMoney);
+
+        // Display Result Box
+        const box = document.getElementById('result-box');
+        box.classList.remove('hidden');
+        document.getElementById('result-label').textContent = calc.resultLabel;
+        document.getElementById('result-value').textContent = formatMoney(res.total);
+        document.getElementById('result-badge').textContent = shouldSave ? 'Saved to History ✓' : 'Preview Only (Not Saved)';
+
+        const breakdownEl = document.getElementById('result-breakdown');
+        breakdownEl.innerHTML = '';
+        res.breakdown.forEach((item) => {
+          const div = document.createElement('div');
+          div.className = 'bg-white/80 rounded-xl px-3 py-2 border border-emerald-100';
+          div.innerHTML = `<p class="text-[11px] font-semibold uppercase text-slate-500">${item.label}</p><p class="text-sm font-bold text-slate-900 mt-0.5">${item.value}</p>`;
+          breakdownEl.appendChild(div);
+        });
+
+        if (shouldSave) {
+          const dateVal = document.getElementById('entry-date').value || getTodayISO();
+          const noteVal = document.getElementById('entry-note').value.trim();
+          const record = {
+            id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+            date: dateVal,
+            month: dateVal.slice(0, 7),
+            calcId: calc.id,
+            calcName: calc.name,
+            total: Number(res.total.toFixed(2)),
+            note: noteVal,
+            summary: res.summary
+          };
+          historyRecords.unshift(record);
+          saveHistory();
+          document.getElementById('entry-note').value = '';
+          populateFilterDropdowns();
+          renderComparison();
+          renderHistoryTable();
+          showToast(`${calc.name} saved for ${dateVal}`);
+        }
+      }
+
+      // Populate calculator & month dropdown filters
+      function populateFilterDropdowns() {
+        const calcFilter = document.getElementById('filter-calc');
+        const compareFilter = document.getElementById('compare-filter');
+        const monthFilter = document.getElementById('filter-month');
+
+        const prevCalcVal = calcFilter.value;
+        const prevCompareVal = compareFilter.value;
+        const prevMonthVal = monthFilter.value;
+
+        const calcOptionsHtml = '<option value="all">All Calculators</option>' +
+          CALCULATORS.map((c) => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+
+        calcFilter.innerHTML = calcOptionsHtml;
+        compareFilter.innerHTML = '<option value="all">All Calculators Combined</option>' +
+          CALCULATORS.map((c) => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+
+        calcFilter.value = prevCalcVal || 'all';
+        compareFilter.value = prevCompareVal || 'all';
+
+        const months = Array.from(new Set(historyRecords.map((r) => r.month).filter(Boolean))).sort().reverse();
+        monthFilter.innerHTML = '<option value="all">All Months</option>' +
+          months.map((m) => `<option value="${m}">${formatMonthLabel(m)}</option>`).join('');
+        monthFilter.value = months.includes(prevMonthVal) ? prevMonthVal : 'all';
+      }
+
+      // Render Month-over-Month Comparison Dashboard
+      function renderComparison() {
+        const scope = document.getElementById('compare-filter').value;
+        const filtered = scope === 'all'
+          ? historyRecords
+          : historyRecords.filter((r) => r.calcId === scope);
+
+        // Determine current month and previous month (based on real calendar or latest record)
+        const now = new Date();
+        const thisMonthStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+        const prevDate = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+        const lastMonthStr = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+
+        const thisItems = filtered.filter((r) => r.month === thisMonthStr);
+        const lastItems = filtered.filter((r) => r.month === lastMonthStr);
+
+        const thisTotal = thisItems.reduce((sum, r) => sum + (Number(r.total) || 0), 0);
+        const lastTotal = lastItems.reduce((sum, r) => sum + (Number(r.total) || 0), 0);
+        const delta = thisTotal - lastTotal;
+        const pct = lastTotal > 0 ? (delta / lastTotal) * 100 : (thisTotal > 0 ? 100 : 0);
+
+        document.getElementById('kpi-this-label').textContent = formatMonthLabel(thisMonthStr);
+        document.getElementById('kpi-last-label').textContent = formatMonthLabel(lastMonthStr);
+        document.getElementById('kpi-this-val').textContent = formatMoney(thisTotal);
+        document.getElementById('kpi-last-val').textContent = formatMoney(lastTotal);
+        document.getElementById('kpi-this-count').textContent = `${thisItems.length} saved ${thisItems.length === 1 ? 'entry' : 'entries'}`;
+        document.getElementById('kpi-last-count').textContent = `${lastItems.length} saved ${lastItems.length === 1 ? 'entry' : 'entries'}`;
+
+        const deltaPrefix = delta > 0 ? '+' : '';
+        document.getElementById('kpi-delta-val').textContent = `${deltaPrefix}${formatMoney(delta)}`;
+        document.getElementById('kpi-pct-val').textContent = `${delta > 0 ? '+' : ''}${pct.toFixed(1)}%`;
+
+        // Bar Chart scaling
+        const maxVal = Math.max(thisTotal, lastTotal, 1);
+        document.getElementById('bar-last-label').textContent = formatMonthLabel(lastMonthStr);
+        document.getElementById('bar-this-label').textContent = formatMonthLabel(thisMonthStr);
+        document.getElementById('bar-last-amount').textContent = formatMoney(lastTotal);
+        document.getElementById('bar-this-amount').textContent = formatMoney(thisTotal);
+
+        document.getElementById('bar-last-fill').style.width = `${lastTotal === 0 ? 0 : Math.max(3, (lastTotal / maxVal) * 100)}%`;
+        document.getElementById('bar-this-fill').style.width = `${thisTotal === 0 ? 0 : Math.max(3, (thisTotal / maxVal) * 100)}%`;
+      }
+
+      // Render History Table
+      function renderHistoryTable() {
+        const calcFilter = document.getElementById('filter-calc').value;
+        const monthFilter = document.getElementById('filter-month').value;
+        const tbody = document.getElementById('history-tbody');
+
+        const rows = historyRecords.filter((r) => {
+          const matchCalc = calcFilter === 'all' || r.calcId === calcFilter;
+          const matchMonth = monthFilter === 'all' || r.month === monthFilter;
+          return matchCalc && matchMonth;
+        }).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+        document.getElementById('history-count-label').textContent = `Showing ${rows.length} ${rows.length === 1 ? 'entry' : 'entries'}`;
+
+        if (rows.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="5" class="px-4 py-8 text-center text-slate-500 text-sm">No matching calculations found. Save an entry above to start tracking.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = '';
+        rows.forEach((r) => {
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-slate-50/80 transition';
+          const noteHtml = r.note
+            ? `<div class="font-medium text-slate-900">${escapeHtml(r.note)}</div><div class="text-xs text-slate-500">${escapeHtml(r.summary || '')}</div>`
+            : `<div class="text-xs text-slate-600">${escapeHtml(r.summary || 'Saved entry')}</div>`;
+
+          tr.innerHTML = `
+            <td class="px-4 py-3 whitespace-nowrap text-slate-700 font-medium">${escapeHtml(r.date)}</td>
+            <td class="px-4 py-3 whitespace-nowrap"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">${escapeHtml(r.calcName)}</span></td>
+            <td class="px-4 py-3">${noteHtml}</td>
+            <td class="px-4 py-3 whitespace-nowrap text-right font-bold text-slate-900">${formatMoney(Number(r.total) || 0)}</td>
+            <td class="px-4 py-3 whitespace-nowrap text-right">
+              <button type="button" data-delete-id="${escapeHtml(r.id)}" class="text-xs font-semibold text-red-600 hover:text-red-800 hover:bg-red-50 px-2.5 py-1 rounded-lg transition cursor-pointer">Delete</button>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+
+        tbody.querySelectorAll('[data-delete-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-delete-id');
+            historyRecords = historyRecords.filter((item) => item.id !== id);
+            saveHistory();
+            populateFilterDropdowns();
+            renderComparison();
+            renderHistoryTable();
+            showToast('Entry deleted.', 'info');
+          });
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#039;');
+      }
+
+      // Policy / Info Modals
+      const MODAL_CONTENT = {
+        about: {
+          title: 'About BillTrack Hub',
+          html: `
+            <p><strong>BillTrack Hub</strong> is a free, privacy-first collection of everyday bill and expense calculators built to help households, roommates, students, and small business owners understand their monthly spending.</p>
+            <p>Unlike basic one-time calculators, BillTrack Hub lets you save calculations with dates and compare <strong>This Month vs. Last Month</strong> directly inside your own browser—without creating an account.</p>
+            <p>All calculations run instantaneously on your device for speed and privacy.</p>
+          `
+        },
+        contact: {
+          title: 'Contact Us',
+          html: `
+            <p>Have a suggestion for a new bill calculator, spotted an error, or want to get in touch about advertising?</p>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 space-y-1.5">
+              <p><strong>Email:</strong> contact@billtrackhub.example</p>
+              <p><strong>Response Time:</strong> Typically within 1–2 business days.</p>
+            </div>
+            <p class="text-xs text-slate-500">Note: Before publishing your site, replace the email address above with your real contact email.</p>
+          `
+        },
+        privacy: {
+          title: 'Privacy Policy',
+          html: `
+            <p><strong>Last Updated:</strong> December 2026</p>
+            <p><strong>1. Local Browser Storage:</strong> BillTrack Hub does not require logins or upload your personal bill readings to a remote database. All saved calculation history and currency preferences are stored locally on your own device using browser <code>localStorage</code>. You can export or clear this data at any time.</p>
+            <p><strong>2. Advertising &amp; Cookies:</strong> We may display advertisements served by third-party vendors, including Google AdSense. Third-party vendors use cookies to serve ads based on your prior visits to this website or other websites. You may opt out of personalized advertising by visiting Google's Ads Settings.</p>
+            <p><strong>3. Data Accuracy:</strong> Calculator results are estimates for informational and budgeting purposes. Always confirm official utility, tax, or loan figures with your provider.</p>
+          `
+        }
+      };
+
+      function openModal(key) {
+        const data = MODAL_CONTENT[key];
+        if (!data) return;
+        document.getElementById('modal-title').textContent = data.title;
+        document.getElementById('modal-body').innerHTML = data.html;
+        const overlay = document.getElementById('modal-overlay');
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      }
+
+      function closeModal() {
+        const overlay = document.getElementById('modal-overlay');
+        overlay.classList.add('hidden');
+        overlay.classList.remove('flex');
+      }
+
+      // Wire Up Event Listeners
+      function initEvents() {
+        // Currency switch
+        const curSel = document.getElementById('currency-select');
+        if (CURRENCIES[currentCurrency]) curSel.value = currentCurrency;
+        curSel.addEventListener('change', () => {
+          currentCurrency = curSel.value;
+          localStorage.setItem(CURRENCY_KEY, currentCurrency);
+          renderComparison();
+          renderHistoryTable();
+          if (!document.getElementById('result-box').classList.contains('hidden')) {
+            runCalculation(false);
+          }
+          showToast(`Currency switched to ${currentCurrency}`, 'info');
+        });
+
+        // Calculator form submit (Calculate & Save)
+        document.getElementById('calc-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          runCalculation(true);
+        });
+
+        // Preview Only button
+        document.getElementById('preview-btn').addEventListener('click', () => {
+          runCalculation(false);
+        });
+
+        // Reset Form button
+        document.getElementById('reset-form-btn').addEventListener('click', () => {
+          renderActiveCalculator();
+          showToast('Inputs reset to defaults.', 'info');
+        });
+
+        // Filters & comparison scope
+        document.getElementById('compare-filter').addEventListener('change', renderComparison);
+        document.getElementById('filter-calc').addEventListener('change', renderHistoryTable);
+        document.getElementById('filter-month').addEventListener('change', renderHistoryTable);
+
+        // Export JSON
+        document.getElementById('export-btn').addEventListener('click', () => {
+          if (historyRecords.length === 0) {
+            showToast('No saved history to export yet.', 'info');
+            return;
+          }
+          const blob = new Blob([JSON.stringify(historyRecords, null, 2)], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `billtrack-hub-history-${getTodayISO()}.json`;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+          showToast('History exported as JSON.');
+        });
+
+        // Import JSON
+        document.getElementById('import-file').addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = () => {
+            try {
+              const imported = JSON.parse(String(reader.result));
+              if (!Array.isArray(imported)) throw new Error('Invalid format');
+              const valid = imported.filter((r) => r && r.date && r.calcId && Number.isFinite(Number(r.total)));
+              historyRecords = [...valid, ...historyRecords];
+              saveHistory();
+              populateFilterDropdowns();
+              renderComparison();
+              renderHistoryTable();
+              showToast(`Imported ${valid.length} saved entries.`);
+            } catch (err) {
+              showToast('Invalid JSON file. Please import a valid BillTrack Hub export.', 'error');
+            }
+          };
+          reader.readAsText(file);
+          e.target.value = '';
+        });
+
+        // Clear History (inline confirmation, no confirm())
+        const banner = document.getElementById('clear-confirm-banner');
+        document.getElementById('clear-history-btn').addEventListener('click', () => {
+          if (historyRecords.length === 0) {
+            showToast('History is already empty.', 'info');
+            return;
+          }
+          banner.classList.remove('hidden');
+        });
+        document.getElementById('confirm-clear-no').addEventListener('click', () => {
+          banner.classList.add('hidden');
+        });
+        document.getElementById('confirm-clear-yes').addEventListener('click', () => {
+          historyRecords = [];
+          saveHistory();
+          banner.classList.add('hidden');
+          populateFilterDropdowns();
+          renderComparison();
+          renderHistoryTable();
+          showToast('All saved history cleared.', 'info');
+        });
+
+        // Footer modals
+        document.querySelectorAll('[data-modal]').forEach((btn) => {
+          btn.addEventListener('click', () => openModal(btn.getAttribute('data-modal')));
+        });
+        document.getElementById('modal-close').addEventListener('click', closeModal);
+        document.getElementById('modal-overlay').addEventListener('click', (e) => {
+          if (e.target.id === 'modal-overlay') closeModal();
+        });
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') closeModal();
+        });
+      }
+
+      // Initialize App
+      document.getElementById('footer-year').textContent = String(new Date().getFullYear());
+      loadHistory();
+      renderCalcNav();
+      renderActiveCalculator();
+      populateFilterDropdowns();
+      renderComparison();
+      renderHistoryTable();
+      initEvents();
+    })();
+  </script>
+</body>
+</html>
