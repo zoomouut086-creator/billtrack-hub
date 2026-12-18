@@ -234,9 +234,12 @@
           </div>
         </div>
       </div>
+      <div id="published-articles" class="grid grid-cols-1 md:grid-cols-2 gap-5" aria-live="polite">
+        <p class="text-sm text-slate-500">Loading published articles…</p>
+      </div>
       <div class="bt-publishing-note rounded-xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-        <div><p class="font-semibold text-slate-900">Your publishing desk</p><p class="text-sm text-slate-600 mt-1">The next step is a private writing dashboard, so you can draft, edit and publish from any device.</p></div>
-        <span class="text-xs font-semibold text-emerald-800 bg-emerald-50 rounded-full px-3 py-2 whitespace-nowrap">CMS setup next</span>
+        <div><p class="font-semibold text-slate-900">Your publishing desk</p><p class="text-sm text-slate-600 mt-1">New essays and analysis appear here when you publish them from your private dashboard.</p></div>
+        <a href="./admin.html" class="text-sm font-semibold text-emerald-800 underline underline-offset-4">Open publisher dashboard</a>
       </div>
     </section>
 
@@ -1431,5 +1434,86 @@
       initEvents();
     })();
   </script>
+
+  <script type="module">
+    import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm';
+
+    const articlesRoot = document.getElementById('published-articles');
+    const supabase = createClient(
+      'https://fxziqvsnrvycfrjxfmxg.supabase.co',
+      'sb_publishable_yKNf1uCyYnMWeDwOBq6NxA_eNb8l0kj'
+    );
+
+    async function loadPublishedArticles() {
+      const { data, error } = await supabase
+        .from('articles')
+        .select('id,title,excerpt,content,category,published_at,created_at')
+        .eq('status', 'published')
+        .order('published_at', { ascending: false, nullsFirst: false });
+
+      articlesRoot.replaceChildren();
+
+      if (error) {
+        const note = document.createElement('p');
+        note.className = 'text-sm text-slate-500';
+        note.textContent = 'The journal is temporarily unavailable. Please try again later.';
+        articlesRoot.append(note);
+        console.error('BillTrack journal:', error.message);
+        return;
+      }
+
+      if (!data || data.length === 0) {
+        const empty = document.createElement('p');
+        empty.className = 'text-sm text-slate-500';
+        empty.textContent = 'No articles published yet. New writing will appear here.';
+        articlesRoot.append(empty);
+        return;
+      }
+
+      data.forEach((article) => {
+        const card = document.createElement('article');
+        card.className = 'bg-slate-50 border border-slate-200 rounded-xl p-5';
+
+        const category = document.createElement('p');
+        category.className = 'text-xs uppercase tracking-widest text-emerald-700 font-semibold';
+        category.textContent = article.category || 'Journal';
+
+        const title = document.createElement('h3');
+        title.className = 'text-xl font-semibold text-slate-900 mt-2';
+        title.textContent = article.title || 'Untitled article';
+
+        const excerpt = document.createElement('p');
+        excerpt.className = 'text-sm text-slate-600 leading-7 mt-3';
+        excerpt.textContent = article.excerpt || '';
+
+        const date = document.createElement('p');
+        date.className = 'text-xs text-slate-400 mt-4';
+        const publishedDate = article.published_at || article.created_at;
+        date.textContent = publishedDate
+          ? new Date(publishedDate).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' })
+          : '';
+
+        const details = document.createElement('details');
+        details.className = 'mt-4 border-t border-slate-200 pt-3';
+        const summary = document.createElement('summary');
+        summary.className = 'text-sm font-semibold text-emerald-800 cursor-pointer';
+        summary.textContent = 'Read article';
+        const body = document.createElement('div');
+        body.className = 'mt-4 space-y-3 text-sm text-slate-700 leading-7';
+        String(article.content || '').split(/\n\s*\n/).forEach((paragraph) => {
+          if (!paragraph.trim()) return;
+          const p = document.createElement('p');
+          p.textContent = paragraph;
+          body.append(p);
+        });
+        details.append(summary, body);
+        card.append(category, title, excerpt, date, details);
+        articlesRoot.append(card);
+      });
+    }
+
+    loadPublishedArticles();
+  </script>
+
 </body>
 </html>
